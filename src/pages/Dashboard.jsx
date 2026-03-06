@@ -29,40 +29,40 @@ const Dashboard = () => {
     );
 
     return (
-        <div className="h-full flex flex-col">
-            <header className="mb-8 flex justify-between items-end">
+        <div className="flex flex-col min-h-full">
+            <header className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
+                    <h2 className="text-2xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
                         Criminal Database
                     </h2>
-                    <p className="text-slate-400 mt-2">Manage and view registered offenders.</p>
+                    <p className="text-slate-400 mt-1 sm:mt-2 text-sm sm:text-base">Manage and view registered offenders.</p>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
                     {!isLoaded ? (
-                        <div className="flex items-center gap-2 text-amber-400 bg-amber-400/10 px-4 py-2 rounded-lg border border-amber-400/20">
+                        <div className="flex justify-center items-center gap-2 text-amber-400 bg-amber-400/10 px-4 py-2 rounded-lg border border-amber-400/20">
                             <Loader2 className="w-5 h-5 animate-spin" />
                             <span className="text-sm font-medium">Loading ML Models...</span>
                         </div>
                     ) : error ? (
-                        <div className="flex items-center gap-2 text-red-400 bg-red-400/10 px-4 py-2 rounded-lg border border-red-400/20">
+                        <div className="flex justify-center items-center gap-2 text-red-400 bg-red-400/10 px-4 py-2 rounded-lg border border-red-400/20">
                             <AlertTriangle className="w-5 h-5" />
                             <span className="text-sm font-medium">Model Error</span>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 text-emerald-400 bg-emerald-400/10 px-4 py-2 rounded-lg border border-emerald-400/20">
+                        <div className="flex justify-center items-center gap-2 text-emerald-400 bg-emerald-400/10 px-4 py-2 rounded-lg border border-emerald-400/20">
                             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                             <span className="text-sm font-medium">Scanner Ready</span>
                         </div>
                     )}
-                    <div className="relative">
+                    <div className="relative w-full sm:w-auto">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
                         <input
                             type="text"
                             placeholder="Search by ID or Name..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="pl-10 pr-4 py-2 bg-slate-900/50 border border-slate-700/50 rounded-lg text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 w-64 transition-all"
+                            className="pl-10 pr-4 py-2 bg-slate-900/50 border border-slate-700/50 rounded-lg text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 w-full sm:w-64 transition-all"
                         />
                     </div>
                 </div>
@@ -73,7 +73,7 @@ const Dashboard = () => {
                     <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
                 </div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 overflow-auto pb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-8">
                     {filteredCriminals.length === 0 ? (
                         <div className="col-span-full flex flex-col items-center justify-center h-64 text-slate-500">
                             <AlertTriangle className="w-12 h-12 mb-4 opacity-50" />

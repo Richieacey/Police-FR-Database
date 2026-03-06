@@ -78,15 +78,15 @@ const AddCriminal = () => {
     };
 
     return (
-        <div className="max-w-4xl mx-auto py-8">
+        <div className="max-w-4xl mx-auto py-4 sm:py-8">
             <header className="mb-8">
-                <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-orange-400">
+                <h2 className="text-2xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-orange-400">
                     Register Suspect
                 </h2>
-                <p className="text-slate-400 mt-2">Add a new identity to the biometric criminal database.</p>
+                <p className="text-slate-400 mt-1 sm:mt-2 text-sm sm:text-base">Add a new identity to the biometric criminal database.</p>
             </header>
 
-            <div className="bg-slate-800/40 border border-slate-700/50 p-8 rounded-2xl shadow-xl backdrop-blur-sm">
+            <div className="bg-slate-800/40 border border-slate-700/50 p-5 sm:p-8 rounded-2xl shadow-xl backdrop-blur-sm">
                 <form onSubmit={handleSubmit} className="gap-8 grid grid-cols-1 lg:grid-cols-2">
 
                     {/* Photo Upload Area */}
@@ -171,8 +171,8 @@ const AddCriminal = () => {
 
                         {status.message && (
                             <div className={`p-4 rounded-lg flex items-center gap-3 text-sm font-medium ${status.type === 'error' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-                                    status.type === 'success' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                                        'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                                status.type === 'success' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
+                                    'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                                 }`}>
                                 {status.type === 'error' ? <AlertCircle className="w-5 h-5" /> :
                                     status.type === 'success' ? <CheckCircle2 className="w-5 h-5" /> :

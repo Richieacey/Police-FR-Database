@@ -143,23 +143,23 @@ const Scanner = () => {
 
     return (
         <div className="h-full flex flex-col">
-            <header className="mb-8 flex justify-between items-end">
+            <header className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                    <h2 className="text-2xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
                         Biometric Scanner
                     </h2>
-                    <p className="text-slate-400 mt-2">Scan faces to find matches in the criminal database.</p>
+                    <p className="text-slate-400 mt-1 sm:mt-2 text-sm sm:text-base">Scan faces to find matches in the criminal database.</p>
                 </div>
-                <div className="flex bg-slate-900/50 p-1 rounded-lg border border-slate-700/50">
+                <div className="flex bg-slate-900/50 p-1 rounded-lg border border-slate-700/50 w-full sm:w-auto">
                     <button
                         onClick={() => switchMode('upload')}
-                        className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${mode === 'upload' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                        className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded-md transition-colors flex justify-center ${mode === 'upload' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}`}
                     >
                         <div className="flex items-center gap-2"><UploadCloud className="w-4 h-4" /> Photo Upload</div>
                     </button>
                     <button
                         onClick={() => switchMode('camera')}
-                        className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${mode === 'camera' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                        className={`flex-1 sm:flex-none px-4 py-2 text-sm font-medium rounded-md transition-colors flex justify-center ${mode === 'camera' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}`}
                     >
                         <div className="flex items-center gap-2"><Camera className="w-4 h-4" /> Live Camera</div>
                     </button>

@@ -162,16 +162,16 @@ const BatchUpload = () => {
             {/* Hidden image for face-api processing */}
             <img ref={hiddenImageRef} alt="hidden" className="hidden" crossOrigin="anonymous" />
 
-            <header className="mb-8">
-                <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">
+            <header className="mb-4 sm:mb-8">
+                <h2 className="text-2xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">
                     Mass Registration
                 </h2>
-                <p className="text-slate-400 mt-2">Bulk upload criminal profiles using a CSV spreadsheet and matching images.</p>
+                <p className="text-slate-400 mt-1 sm:mt-2 text-sm sm:text-base">Bulk upload criminal profiles using a CSV spreadsheet and matching images.</p>
             </header>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 flex-1 lg:overflow-hidden pb-8 lg:pb-0">
                 {/* Left Sidebar: Controls */}
-                <div className="col-span-1 flex flex-col gap-6 overflow-y-auto pr-2 pb-8">
+                <div className="col-span-1 flex flex-col gap-6 lg:overflow-y-auto pr-0 lg:pr-2 pb-4 lg:pb-8">
 
                     {/* Step 1: CSV */}
                     <div className="bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl shadow-lg">
@@ -243,8 +243,8 @@ const BatchUpload = () => {
                             onClick={processBatch}
                             disabled={processing || matches.filter(m => m.status === 'ready').length === 0 || !isLoaded}
                             className={`w-full py-4 rounded-xl font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2 transition-all shadow-lg ${processing || matches.filter(m => m.status === 'ready').length === 0 || !isLoaded
-                                    ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                                    : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)]'
+                                ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
+                                : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)]'
                                 }`}
                         >
                             {processing ? (
@@ -266,7 +266,7 @@ const BatchUpload = () => {
                 </div>
 
                 {/* Right Area: Preview Table */}
-                <div className="col-span-2 bg-slate-800/40 border border-slate-700/50 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+                <div className="col-span-1 lg:col-span-2 bg-slate-800/40 border border-slate-700/50 rounded-2xl flex flex-col overflow-hidden shadow-xl min-h-[400px]">
                     <div className="p-4 border-b border-slate-700/50 flex justify-between items-center bg-slate-800/60">
                         <h3 className="font-bold text-slate-200 flex items-center gap-2">
                             <Users className="w-5 h-5 text-purple-400" /> Match Preview
@@ -286,10 +286,10 @@ const BatchUpload = () => {
                             <div className="space-y-3">
                                 {matches.map((match, idx) => (
                                     <div key={idx} className={`p-3 rounded-xl border flex items-center gap-4 transition-colors ${match.status === 'success' ? 'bg-emerald-500/10 border-emerald-500/30' :
-                                            match.status === 'error' ? 'bg-red-500/10 border-red-500/30' :
-                                                match.status === 'processing' ? 'bg-blue-500/10 border-blue-500/30' :
-                                                    match.status === 'ready' ? 'bg-slate-700/30 border-slate-600' :
-                                                        'bg-slate-800 border-slate-700 opacity-60'
+                                        match.status === 'error' ? 'bg-red-500/10 border-red-500/30' :
+                                            match.status === 'processing' ? 'bg-blue-500/10 border-blue-500/30' :
+                                                match.status === 'ready' ? 'bg-slate-700/30 border-slate-600' :
+                                                    'bg-slate-800 border-slate-700 opacity-60'
                                         }`}>
 
                                         {/* Image Preview */}
